@@ -26,10 +26,30 @@ Charger Guard makes the invisible visible. When the flapping starts you get an u
 ## Features
 
 - Event driven: it sleeps until Windows reports a power-source change. **No polling, no timers.**
-- Very light: about **7 MB** of private memory and **0% CPU** while idle (Python 3.11, Windows 10; your numbers may vary). The alert UI is a separate process that only exists while an alert is on screen.
+- Very light: about **7 MB** of private memory (1-2 MB in Task Manager) and **0% CPU** while idle. The alert UI is a separate process that only exists while an alert is on screen. See [Performance](#performance-cpu-and-ram).
 - Runs below normal priority; never touches the network; stores one tiny file (the language choice).
 - 13 languages: English, Türkçe, Español, Français, Deutsch, Português, Italiano, Русский, 简体中文, 日本語, 한국어, हिन्दी and العربية. Switch from the tray menu any time; adding more is easy (see below).
 - Tray menu: test both alerts, change language, quit.
+
+## Performance (CPU and RAM)
+
+Charger Guard is built to be invisible while nothing is wrong. There are two processes:
+
+| | Watcher (always running) | Alert window (only while an alert is on screen) |
+| --- | --- | --- |
+| What it is | Pure `ctypes`, no Qt, tray icon | PyQt6 window with the lamp and switch |
+| **CPU** | **0%** (0 ms of CPU time in 10 s; no timers, no polling) | about **2.5%** of one core while visible (~20 fps animation), then gone |
+| **RAM, Task Manager "working set"** | about **1-2 MB** | about **44 MB** |
+| **RAM, private memory** | about **7.4 MB** (this is mostly the Python interpreter itself) | about **21 MB** |
+| Lifetime | Until you quit it | Seconds; the process exits when you dismiss the alert |
+
+Notes:
+
+- When idle, only the watcher exists. Qt is not even loaded, so you pay roughly **7 MB** of private memory and nothing else.
+- The watcher sleeps inside the Windows message loop and wakes only when Windows announces a power-source change (a handful of times per event), so it does not wake the CPU in between.
+- It trims its working set at startup (hence the very small Task Manager number) and runs at below-normal priority.
+- The alert UI draws its shadow, card, lamp and switch body once into cached pixmaps and only repaints the parts that change, so the animation stays cheap. After you dismiss the alert, all of its memory is returned to the system.
+- Numbers were measured on one machine (Windows 10 22H2, Python 3.11.6, PyQt6) using the installed copy. Your results will vary a little with Python version, Windows version and display scaling.
 
 ## Requirements
 
