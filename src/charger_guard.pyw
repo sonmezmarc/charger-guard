@@ -167,8 +167,10 @@ def show_menu(hwnd):
     u32.AppendMenuW(m, 0, 1, i18n.t("menu_test_fault"))
     u32.AppendMenuW(m, 0, 2, i18n.t("menu_test_unplug"))
     u32.AppendMenuW(m, 0x800, 0, None)                             # MF_SEPARATOR
+    sub = u32.CreatePopupMenu()                                    # language submenu
     for i, (code, name) in enumerate(i18n.LANGS.items()):
-        u32.AppendMenuW(m, 0x8 if code == cur else 0, 10 + i, name)  # MF_CHECKED = current
+        u32.AppendMenuW(sub, 0x8 if code == cur else 0, 10 + i, name)  # MF_CHECKED = current
+    u32.AppendMenuW(m, 0x10, sub, i18n.t("menu_language"))         # MF_POPUP (destroyed with m)
     u32.AppendMenuW(m, 0x800, 0, None)
     u32.AppendMenuW(m, 0, 3, i18n.t("menu_quit"))
     pt = wt.POINT()
