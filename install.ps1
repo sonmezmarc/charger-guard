@@ -9,14 +9,15 @@
   * starts it right away
 
 .PARAMETER Lang
-  UI language: en (English) or tr (Turkce). If omitted, an existing choice is kept (default: en).
+  UI language code: en, tr, es, fr, de, pt, it, ru, zh, ja, ko, hi or ar.
+  If omitted, an existing choice is kept (default: en).
   You can also switch it later from the tray icon's menu.
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\install.ps1 -Lang tr
 #>
 param(
-    [ValidateSet('en', 'tr')]
+    [ValidateSet('en', 'tr', 'es', 'fr', 'de', 'pt', 'it', 'ru', 'zh', 'ja', 'ko', 'hi', 'ar')]
     [string]$Lang
 )
 $ErrorActionPreference = 'Stop'

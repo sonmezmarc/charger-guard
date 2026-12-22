@@ -28,7 +28,7 @@ Charger Guard makes the invisible visible. When the flapping starts you get an u
 - Event driven: it sleeps until Windows reports a power-source change. **No polling, no timers.**
 - Very light: about **7 MB** of private memory and **0% CPU** while idle (Python 3.11, Windows 10; your numbers may vary). The alert UI is a separate process that only exists while an alert is on screen.
 - Runs below normal priority; never touches the network; stores one tiny file (the language choice).
-- Languages: **English** and **Türkçe**; switch from the tray menu any time. More are easy to add (see below).
+- 13 languages: English, Türkçe, Español, Français, Deutsch, Português, Italiano, Русский, 简体中文, 日本語, 한국어, हिन्दी and العربية. Switch from the tray menu any time; adding more is easy (see below).
 - Tray menu: test both alerts, change language, quit.
 
 ## Requirements
@@ -43,7 +43,7 @@ Charger Guard makes the invisible visible. When the flapping starts you get an u
 git clone https://github.com/sonmezmarc/charger-guard.git
 cd charger-guard
 powershell -ExecutionPolicy Bypass -File .\install.ps1            # English
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Lang tr   # Türkçe
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Lang tr   # Türkçe (or es, fr, de, pt, it, ru, zh, ja, ko, hi, ar)
 ```
 
 The installer needs no admin rights. It will:
@@ -65,7 +65,7 @@ Read the scripts before you run them. They are short.
 | --- | --- |
 | Dismiss an alert | Click the breaker switch, or press `Enter`, `Esc` or `Space` |
 | Try the alerts | Right-click the tray icon, then **Test: charger fault** or **Test: unplugged** |
-| Change language | Right-click the tray icon, then pick **English** or **Türkçe** |
+| Change language | Right-click the tray icon, then pick your language from the list |
 | Quit | Right-click the tray icon, then **Quit** |
 
 ### Tuning
@@ -80,7 +80,7 @@ COOLDOWN_SECONDS = 20     # minimum time between two alerts
 
 ### Adding a language
 
-Add a block to `STRINGS` (and an entry to `LANGS`) in `src/i18n.py`. The tray menu and alerts pick it up automatically. Pull requests are welcome.
+Add an entry to `LANGS` (the language's own name) and a block with the same eight keys to `STRINGS` in `src/i18n.py`. The tray menu and alerts pick it up automatically. Translations were written with care but not all by native speakers, so corrections are very welcome. Pull requests are appreciated.
 
 ## How it works
 
