@@ -2,7 +2,7 @@
 
 A tiny Windows tray app that **warns you the moment your laptop charger starts failing**, before the computer shuts itself off.
 
-<p align="center"><img src="assets/screenshot.png" alt="Charger Guard alert: a flickering desk lamp and a tripped breaker switch" width="380"></p>
+<p align="center"><img src="assets/demo.gif" alt="Charger Guard alert: a flickering desk lamp and a tripped breaker switch that you flip back on to dismiss" width="380"></p>
 
 It shows a centred alert when
 
