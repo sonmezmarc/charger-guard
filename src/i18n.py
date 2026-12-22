@@ -32,8 +32,8 @@ STRINGS = {
         "fault_body": "Şarj sürekli takılıp çıkıyor. Kabloyu ve adaptörü kontrol et, "
                       "yoksa bilgisayar aniden kapanabilir.",
         "unplug_title": "Fiş çıktı, pilde kaldın",
-        "unplug_body": "Bilgisayar şu an pilde çalışıyor. Batarya bozuk olduğu için "
-                       "her an kapanabilir.",
+        "unplug_body": "Şarj cihazı çıkarıldı, bilgisayar şu an pilde çalışıyor. "
+                       "Batarya yıpranmışsa her an kapanabilir.",
     },
 }
 
