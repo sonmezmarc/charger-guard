@@ -85,7 +85,7 @@ Read the scripts before you run them. They are short.
 | --- | --- |
 | Dismiss an alert | Click the breaker switch, or press `Enter`, `Esc` or `Space` |
 | Try the alerts | Right-click the tray icon, then **Test: charger fault** or **Test: unplugged** |
-| Change language | Right-click the tray icon, then pick your language from the list |
+| Change language | Right-click the tray icon, then **Language** and pick yours |
 | Quit | Right-click the tray icon, then **Quit** |
 
 ### Tuning
