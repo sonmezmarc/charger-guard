@@ -62,20 +62,32 @@ Notes:
 ```powershell
 git clone https://github.com/sonmezmarc/charger-guard.git
 cd charger-guard
-powershell -ExecutionPolicy Bypass -File .\install.ps1            # English
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Lang tr   # Türkçe (or es, fr, de, pt, it, ru, zh, ja, ko, hi, ar)
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The installer needs no admin rights. It will:
+The installer needs no admin rights. It asks a few questions (press Enter for the default):
 
-1. `pip install --user PyQt6`
-2. copy the app to `%LOCALAPPDATA%\ChargerGuard`
-3. create a Startup shortcut, so it launches at every sign-in
-4. start it immediately (look for the yellow icon in the tray, possibly under the `^` arrow)
+| Question | Default |
+| --- | --- |
+| Install folder | `%LOCALAPPDATA%\ChargerGuard` |
+| Run at every sign-in (Startup shortcut) | yes |
+| Start menu shortcut | yes |
+| Desktop shortcut | no |
+
+Then it runs `pip install --user PyQt6`, copies the app, creates the shortcuts you picked and starts it (look for the yellow icon in the tray, possibly under the `^` arrow). The install folder must be empty, new, or an existing Charger Guard install; the installer refuses to write into a folder that holds other files.
+
+To skip the questions (scripted installs), pass switches instead:
+
+```powershell
+.\install.ps1 -Defaults                                   # Startup + Start menu shortcuts, default folder
+.\install.ps1 -Lang tr -Defaults                          # same, in Türkçe (or es, fr, de, pt, it, ru, zh, ja, ko, hi, ar)
+.\install.ps1 -InstallDir D:\Apps\ChargerGuard -StartMenu -Desktop   # custom folder, no autostart
+.\install.ps1 -Autostart -NoStart                         # only autostart, do not launch now
+```
 
 Read the scripts before you run them. They are short.
 
-**Uninstall:** `powershell -ExecutionPolicy Bypass -File .\uninstall.ps1`
+**Uninstall:** `powershell -ExecutionPolicy Bypass -File .\uninstall.ps1` removes exactly what the installer created (it remembers your choices in `%APPDATA%\ChargerGuard\install.json`).
 
 **Run without installing:** `pythonw -OO -S src\charger_guard.pyw` (needs `pip install PyQt6` first).
 
@@ -111,9 +123,9 @@ Add an entry to `LANGS` (the language's own name) and a block with the same eigh
 ## Privacy and security
 
 - No network access, no telemetry, no analytics, no accounts.
-- The only thing written to disk is `%APPDATA%\ChargerGuard\lang` (`en` or `tr`).
+- The only things written to disk are `%APPDATA%\ChargerGuard\lang` (your language code) and `%APPDATA%\ChargerGuard\install.json` (where it was installed, so the uninstaller can undo it).
 - The watcher launches exactly one thing: the sibling `charger_guard_ui.pyw` file, with a fixed argument (`fault` or `unplug`). It reads no external input other than Windows' power notifications.
-- No admin rights, no services, no drivers, no registry changes. Autostart is an ordinary shortcut in your Startup folder.
+- No admin rights, no services, no drivers, no registry changes. Autostart (optional) is an ordinary shortcut in your Startup folder.
 - Found a problem? Please open an issue (or a private security advisory on GitHub for anything sensitive).
 
 ## Limitations
