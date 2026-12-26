@@ -382,8 +382,6 @@ class AlertWindow(QWidget):
         self.move(screen.center().x() - self.width() // 2,
                   screen.center().y() - self.height() // 2)
 
-        self.beep = QTimer(self, interval=1500, timeout=lambda: winsound.MessageBeep(
-            winsound.MB_ICONEXCLAMATION))
         self._dismissing = False
 
     @staticmethod
@@ -420,13 +418,11 @@ class AlertWindow(QWidget):
         self.fade_in.setEasingCurve(QEasingCurve.Type.OutCubic)
         self.fade_in.start()
         winsound.MessageBeep(winsound.MB_ICONEXCLAMATION)
-        self.beep.start()
 
     def dismiss(self):
         if self._dismissing:
             return
         self._dismissing = True
-        self.beep.stop()
         self.switch.raise_lever()    # breaker flips back on: power is restored
         self.lamp.steady_on()        # the lamp stops flickering
         QTimer.singleShot(500, self._shrink)  # half a second later the window shrinks away
